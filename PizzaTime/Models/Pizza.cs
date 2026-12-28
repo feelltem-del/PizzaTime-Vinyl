@@ -2,17 +2,29 @@
 {
     public class Pizza
     {
-        public string Name { get; private set; }
-        public string Ingredients { get; private set; }
-        public int Price { get; private set; }
-        public string Image { get; private set; }
+        public Recipe Left { get; private set; }
+        public Recipe Right { get; private set; }
 
-        public Pizza(string name, string ingredients, int price, string image)
+        public Pizza(Recipe left, Recipe right)
         {
-            Name = name;
-            Ingredients = ingredients;
-            Price = price;
-            Image = image;
+            Left = left;
+            Right = right;
+        }
+
+        public int Price
+        {
+            get { return Left.HalfPrice + Right.HalfPrice; }
+        }
+
+        public string Name
+        {
+            get
+            {
+                if (Left == Right)
+                    return Left.Name;
+
+                return Left.Name + " / " + Right.Name;
+            }
         }
     }
 }

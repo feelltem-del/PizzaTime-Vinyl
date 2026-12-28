@@ -11,21 +11,21 @@ namespace PizzaTime
 
         public event Action<Order> OrderReady;
 
-        public List<Pizza> Menu { get; private set; }
+        public List<Recipe> Menu { get; private set; }
 
         public Pizzeria()
         {
-            Menu = new List<Pizza>
+            Menu = new List<Recipe>
             {
-                new Pizza("Маргарита", "Моцарелла, томаты, базилик", 390, "Images/margherita.png"),
-                new Pizza("Пепперони", "Пепперони, моцарелла, томатный соус", 490, "Images/pepperoni.png"),
-                new Pizza("Грибная", "Шампиньоны, моцарелла, сливочный соус", 450, "Images/mushroom.png")
+                new Recipe("Маргарита", 195, "Images/margherita.png"),
+                new Recipe("Пепперони", 245, "Images/pepperoni.png"),
+                new Recipe("Грибная", 225, "Images/mushroom.png")
             };
         }
 
         public Order AcceptOrder(Customer customer, List<Pizza> pizzas)
         {
-            if (pizzas.Any(p => !Menu.Contains(p)))
+            if (pizzas.Any(p => !Menu.Contains(p.Left) || !Menu.Contains(p.Right)))
                 throw new ArgumentException("Такой пиццы нет в меню.");
 
             DateTime readyAt = DateTime.UtcNow.AddSeconds(CookingSeconds);

@@ -34,6 +34,7 @@
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Models\Recipe.cs"/>
     <Compile Include="Models\Pizza.cs"/>
     <Compile Include="Models\Pizzeria.cs"/>
     <Compile Include="Models\Order.cs"/>

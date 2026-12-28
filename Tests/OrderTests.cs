@@ -18,12 +18,23 @@ class OrderTests
         int alerts = 0;
         shop.OrderReady += order => alerts++;
 
-        var cart = new List<Pizza> { shop.Menu[0], shop.Menu[0], shop.Menu[1] };
+        Recipe a = shop.Menu[0];
+        Recipe b = shop.Menu[1];
+        var whole = new Pizza(a, a);
+        var mix = new Pizza(a, b);
+        Check(whole.Price == 390 && whole.Name == "Маргарита", "Две одинаковые половины");
+        Check(mix.Price == 440 && mix.Name == "Маргарита / Пепперони", "Два разных рецепта");
+        Check(new Pizza(b, a).Price == mix.Price, "Цена не зависит от порядка половин");
+        var unknown = new Recipe("Другой рецепт", 1, "");
+        try { artem.PlaceOrder(shop, new List<Pizza> { new Pizza(a, unknown) }); throw new Exception("Нет в меню"); }
+        catch (ArgumentException) { }
+
+        var cart = new List<Pizza> { whole, whole, mix };
         Order first = artem.PlaceOrder(shop, cart);
         Order second = other.PlaceOrder(shop, cart);
         cart.Clear();
 
-        Check(first.Total == 1270 && first.Contents == "Маргарита × 2, Пепперони", "Сумма и состав");
+        Check(first.Total == 1220 && first.Contents == "Маргарита × 2, Маргарита / Пепперони", "Сумма и состав");
         Check(first.Number != second.Number, "Разные номера");
         shop.CheckOrders(first.ReadyAt.AddSeconds(-1));
         Check(alerts == 0 && first.Status == OrderStatus.Cooking, "Приготовление");
