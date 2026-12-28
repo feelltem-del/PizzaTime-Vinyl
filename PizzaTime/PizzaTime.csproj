@@ -31,6 +31,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"/>
     <Page Include="MainWindow.xaml"/>
+    <Page Include="Turntable.xaml"/>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
