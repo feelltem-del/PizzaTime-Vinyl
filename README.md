@@ -4,7 +4,7 @@
 
 ![Выбор двух половин пиццы на проигрывателе](docs/preview.png)
 
-[Задачи и проверка работы](TASKS.md) · [Модель пиццерии](PizzaTime/Models) · [Тесты](Tests/OrderTests.cs)
+[Доска GitHub Projects](https://github.com/users/feelltem-del/projects/1/views/2) · [Проверка работы](TASKS.md) · [Модель пиццерии](PizzaTime/Models) · [Тесты](Tests/OrderTests.cs)
 
 ## Запуск
 
